@@ -1,17 +1,10 @@
-name: Windows build
-
+name: Build CatCode for Windows
 on:
-  workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "src/**"
-      - "src-tauri/**"
-      - "package.json"
-      - "package-lock.json"
-      - "vite.config.ts"
-      - ".github/workflows/build-windows.yml"
-
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 jobs:
   build:
     runs-on: windows-latest
@@ -22,9 +15,13 @@ jobs:
           node-version: 22
           cache: npm
       - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
       - run: npm install
+      - run: npm run build
       - run: npm run tauri build
       - uses: actions/upload-artifact@v4
         with:
           name: catcode-windows-installers
-          path: src-tauri/target/release/bundle/**
+          path: src-tauri/target/release/bundle/**/*

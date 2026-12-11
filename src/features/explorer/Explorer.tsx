@@ -1,7 +1,15 @@
-import {FileCode2,FileImage,FileJson,FolderOpen} from "lucide-react";
-type Props={files:string[];activeFile:string;onSelect:(name:string)=>void};
-function icon(name:string){if(name.endsWith(".html"))return <FileCode2 size={15}/>;if(name.endsWith(".css"))return <FileImage size={15}/>;return <FileJson size={15}/>}
-export function Explorer({files,activeFile,onSelect}:Props){return <aside className="sidebar">
- <div className="sidebar-heading"><FolderOpen size={14}/> EXPLORER</div><div className="workspace-label">CATCODE WORKSPACE</div>
- {files.map(name=><button className={`file-entry ${activeFile===name?"active":""}`} key={name} onClick={()=>onSelect(name)}>{icon(name)}<span>{name}</span></button>)}
- <div className="sidebar-footer">Made with ฅ^•ﻌ•^ฅ</div></aside>}
+import { File, FileCode2, Folder, FolderOpen, Plus } from "lucide-react";
+import type { NativeFileEntry } from "../../app/types";
+type Props = { entries: NativeFileEntry[]; activePath: string; onOpen: (entry: NativeFileEntry) => void; onNewFile: () => void; root: string | null };
+export function Explorer({ entries, activePath, onOpen, onNewFile, root }: Props) {
+  return <aside className="sidebar">
+    <div className="sidebar-heading"><FolderOpen size={14}/> EXPLORER <button className="mini-action" title="New file" onClick={onNewFile}><Plus size={14}/></button></div>
+    <div className="workspace-label">{root ? root.split(/[\\/]/).pop()?.toUpperCase() : "STARTER WORKSPACE"}</div>
+    {!root && <div className="empty-explorer">Open a folder to work with files on your computer.</div>}
+    {entries.map(entry => <button key={entry.path} className={`file-entry ${activePath===entry.path?"active":""}`} onClick={() => onOpen(entry)}>
+      {entry.is_dir ? <Folder size={15}/> : entry.name.includes(".") ? <FileCode2 size={15}/> : <File size={15}/>}
+      <span>{entry.name}</span>
+    </button>)}
+    <div className="sidebar-footer">Made with ฅ^•ﻌ•^ฅ</div>
+  </aside>;
+}

@@ -1,16 +1,22 @@
 [package]
-name="catcode"
-version="0.1.0"
-description="A lightweight, cat-themed code editor"
-authors=["CatCode contributors"]
-edition="2021"
+name = "catcode"
+version = "0.2.0"
+description = "A lightweight, cat-themed code editor"
+authors = ["CatCode contributors"]
+edition = "2021"
+
 [lib]
-name="catcode_lib"
-crate-type=["staticlib","cdylib","rlib"]
+name = "catcode_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
 [build-dependencies]
-tauri-build={version="2",features=[]}
+tauri-build = { version = "2", features = [] }
+
 [dependencies]
-tauri={version="2",features=[]}
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+
 [features]
-default=["custom-protocol"]
-custom-protocol=["tauri/custom-protocol"]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
