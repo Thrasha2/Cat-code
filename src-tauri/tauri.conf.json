@@ -26,10 +26,10 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": ["nsis", "msi"],
     "category": "DeveloperTool",
     "shortDescription": "A lightweight, cat-themed code editor",
-    "longDescription": "CatCode is a modular desktop code editor with a Base2Tone Suburb Dark interface.",
+    "longDescription": "CatCode is a modular desktop code editor using the Base2Tone Suburb Dark Kitty color scheme.",
     "icon": []
   }
 }
