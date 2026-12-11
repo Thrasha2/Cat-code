@@ -1,12 +1,18 @@
 import {useMemo} from "react";
 import {Play} from "lucide-react";
 import type {WorkspaceFiles} from "../../app/types";
+
 export function PreviewPanel({files}:{files:WorkspaceFiles}){
  const source=useMemo(()=>{
-  const html=files["index.html"]?.content??"",css=files["style.css"]?.content??"",js=files["script.js"]?.content??"";
-  const safeJs=js.replace(/<\\/script/gi,"<\\\\/script");
+  const html=files["index.html"]?.content??"";
+  const css=files["style.css"]?.content??"";
+  const js=files["script.js"]?.content??"";
+  const safeJs=js.replace(/<\/script/gi,"<\\/script");
   const styled=html.includes("</head>")?html.replace("</head>",`<style>${css}</style></head>`):`<style>${css}</style>${html}`;
   return styled.includes("</body>")?styled.replace("</body>",`<script>${safeJs}</script></body>`):`${styled}<script>${safeJs}</script>`;
  },[files]);
- return <section className="preview-panel"><div className="panel-heading"><span>LIVE PREVIEW</span><span className="preview-status"><Play size={11} fill="currentColor"/> LIVE</span></div><iframe title="Project preview" sandbox="allow-scripts" srcDoc={source}/></section>;
+ return <section className="preview-panel">
+  <div className="panel-heading"><span>LIVE PREVIEW</span><span className="preview-status"><Play size={11} fill="currentColor"/> LIVE</span></div>
+  <iframe title="Project preview" sandbox="allow-scripts" srcDoc={source}/>
+ </section>;
 }
