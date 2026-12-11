@@ -1,8 +1,35 @@
 {
- "$schema":"https://schema.tauri.app/config/2",
- "productName":"CatCode","version":"0.1.0","identifier":"dev.thrasha.catcode",
- "build":{"beforeDevCommand":"npm run dev","devUrl":"http://127.0.0.1:1420","beforeBuildCommand":"npm run build","frontendDist":"../dist"},
- "app":{"windows":[{"title":"CatCode","width":1280,"height":820,"minWidth":850,"minHeight":560,"center":true}],
- "security":{"csp":"default-src 'self'; img-src 'self' asset: http://asset.localhost data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-eval'; connect-src ipc: http://ipc.localhost"}},
- "bundle":{"active":true,"targets":["nsis","msi"],"category":"DeveloperTool","shortDescription":"A lightweight, cat-themed code editor","longDescription":"CatCode is a modular desktop code editor with a Base2Tone Suburb Dark interface.","icon":[]}
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CatCode",
+  "version": "0.1.0",
+  "identifier": "dev.thrasha.catcode",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "CatCode",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 850,
+        "minHeight": 560,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-eval'; worker-src 'self' blob:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "shortDescription": "A lightweight, cat-themed code editor",
+    "longDescription": "CatCode is a modular desktop code editor with a Base2Tone Suburb Dark interface.",
+    "icon": []
+  }
 }
