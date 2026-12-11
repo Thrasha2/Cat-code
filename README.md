@@ -1,46 +1,54 @@
 # CatCode 🐈
 
-A lightweight, modular desktop code editor with the **Base2Tone Suburb Dark Kitty** palette.
+A lightweight, modular desktop IDE built with **Tauri 2, Rust, React, TypeScript, and Monaco Editor**.
 
-## Project direction
+## Platform plan
 
-- **Desktop shell:** Tauri 2 + Rust
-- **UI:** React + TypeScript + Vite
-- **Editor:** Monaco Editor
-- **Theme:** Base2Tone Suburb Dark from the Kitty theme collection
-- **Initial platform:** Windows 10/11 (NSIS and MSI installers)
-- **Planned platform:** Linux, using the same frontend and Tauri codebase
+- **Current target:** Windows 10/11, packaged as NSIS and MSI installers.
+- **Designed for:** Linux support using the same Tauri + Rust + React codebase.
+- **Not a separate rewrite:** platform-specific functionality belongs behind the native service layer.
+
+## Features in this milestone
+
+- Monaco code editor with language selection based on file extension.
+- Multi-file tabs and dirty-state indicators.
+- Open project folders using the native folder picker.
+- Browse directories, open files, create files, and save open files.
+- Native text-file read/write and directory listing through Rust commands.
+- Integrated command runner (each submitted command runs in a fresh shell process).
+- HTML/CSS/JavaScript live preview in a sandboxed iframe.
+- Adjustable editor font size.
+- Local persistence for the built-in starter workspace.
+- Modular feature folders and centralized theme tokens.
 
 ## Architecture
 
-The frontend is organized by responsibility so features can grow independently:
-
 - `src/app` — application composition, shared types, workspace state
-- `src/app/services` — persistence and app-level services
-- `src/features/explorer` — file explorer UI
-- `src/features/editor` — Monaco editor integration
-- `src/features/preview` — isolated live web preview
-- `src/theme` — centralized Base2Tone palette and Monaco theme
-- `src/styles` — global layout and design tokens
-- `src-tauri` — native desktop application and platform packaging
+- `src/app/services` — native workspace bridge, language detection, persistence
+- `src/features/editor` — Monaco editor
+- `src/features/explorer` — project file browser
+- `src/features/preview` — isolated web preview
+- `src/features/terminal` — command runner panel
+- `src/theme` — centralized editor and application palette
+- `src-tauri` — Rust native commands, desktop shell, packaging
 
-New capabilities should be implemented as feature modules rather than accumulated in one large component. Keep platform-specific behavior behind native commands or small adapters so Linux support can be added without rewriting the UI.
+New capabilities should be added as separate feature modules. Keep platform-specific behavior in `src/app/services` and Tauri commands rather than coupling it to UI components.
 
 ## Development prerequisites
 
-- Node.js LTS
-- Rust toolchain
+- Node.js 22 or newer
+- Rust stable toolchain
 - Windows: Microsoft C++ Build Tools and WebView2 Runtime
-- Tauri platform prerequisites: [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
+- Platform setup: [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
 
-## Run the desktop app
+## Run in development
 
 ```bash
 npm install
 npm run tauri dev
 ```
 
-Run only the frontend during UI work:
+Frontend-only development:
 
 ```bash
 npm run dev
@@ -52,17 +60,20 @@ npm run dev
 npm run tauri build
 ```
 
-The initial bundle targets Windows NSIS and MSI installers. Linux packaging will be enabled in a later milestone; the app is being built on cross-platform Tauri APIs from the start.
+Installers are generated under `src-tauri/target/release/bundle/`.
 
-## Theme attribution
+## Theme status and attribution
 
-The Base2Tone Kitty color scheme is by Bram de Haan and is distributed under the MIT License. CatCode adapts the **Suburb Dark** palette for application chrome and Monaco syntax highlighting.
+The UI and Monaco editor use one centralized dark blue / violet / pink palette in `src/theme/base2toneSuperbDarkKitty.ts`. The upstream [Base2Tone Kitty theme collection](https://github.com/atelierbram/Base2Tone-kitty) is by Bram de Haan and distributed under the MIT License. The precise upstream Superb Dark Kitty variant file has not yet been verified, so the current palette is a replaceable CatCode adaptation rather than a claim of byte-for-byte upstream color fidelity.
 
-- [Base2Tone Kitty themes](https://github.com/atelierbram/Base2Tone-kitty)
-- [Base2Tone project](https://base2t.one/)
+## Known limitations
 
-## Current milestone
+- The terminal panel executes one command per submission; it is not yet a persistent interactive PTY.
+- The file browser currently navigates one directory level at a time.
+- File operations beyond create/open/save (rename, delete, multi-file search) are future work.
+- Language tooling, debugging, extensions, and automatic updates are future milestones.
+- The starter project uses browser local storage; real project files are saved directly to disk.
 
-The current foundation includes the Tauri desktop shell, modular React features, Monaco editor, centralized theme tokens, starter workspace, live web preview, and local workspace persistence.
+## Build verification
 
-Planned modules include native workspace/file access, terminal, language tooling, settings, extensions, and update delivery. These are intentionally separate milestones rather than bundled into the first editor foundation.
+A Windows GitHub Actions workflow runs the TypeScript/Vite build and Tauri installer build on pushes and pull requests to `main`.

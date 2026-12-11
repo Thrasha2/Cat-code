@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "CatCode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "dev.thrasha.catcode",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -10,18 +10,16 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [
-      {
-        "title": "CatCode",
-        "width": 1280,
-        "height": 820,
-        "minWidth": 850,
-        "minHeight": 560,
-        "center": true
-      }
-    ],
+    "windows": [{
+      "title": "CatCode",
+      "width": 1280,
+      "height": 820,
+      "minWidth": 850,
+      "minHeight": 560,
+      "center": true
+    }],
     "security": {
-      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-eval'; worker-src 'self' blob:; connect-src ipc: http://ipc.localhost"
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'unsafe-eval'; worker-src 'self' blob:; connect-src ipc: http://ipc.localhost"
     }
   },
   "bundle": {
@@ -29,7 +27,7 @@
     "targets": ["nsis", "msi"],
     "category": "DeveloperTool",
     "shortDescription": "A lightweight, cat-themed code editor",
-    "longDescription": "CatCode is a modular desktop code editor using the Base2Tone Suburb Dark Kitty color scheme.",
+    "longDescription": "CatCode is a modular desktop code editor with a dark Kitty-inspired palette.",
     "icon": []
   }
 }
