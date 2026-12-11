@@ -8,6 +8,7 @@ import type { NativeFileEntry, WorkspaceFile, WorkspaceFiles } from "../types";
 export function useWorkspace() {
   const [files, setFiles] = useState<WorkspaceFiles>(() => loadWorkspace(starterWorkspace));
   const [root, setRoot] = useState<string | null>(null);
+  const [currentDirectory, setCurrentDirectory] = useState<string | null>(null);
   const [entries, setEntries] = useState<NativeFileEntry[]>([]);
   const [activePath, setActivePath] = useState("index.html");
   const [openPaths, setOpenPaths] = useState<string[]>(["index.html"]);
@@ -16,14 +17,15 @@ export function useWorkspace() {
 
   useEffect(() => { if (!root) saveWorkspace(files); }, [files, root]);
 
-  const refresh = useCallback(async (folder = root) => {
+  const refresh = useCallback(async (folder = currentDirectory ?? root) => {
     if (!folder) return;
     try { setEntries(await nativeWorkspace.list(folder)); setError(null); }
     catch (e) { setError(String(e)); }
-  }, [root]);
+  }, [currentDirectory, root]);
 
   const openFolder = useCallback(async (folder: string) => {
     setRoot(folder);
+    setCurrentDirectory(folder);
     setFiles({});
     setOpenPaths([]);
     setActivePath("");
@@ -31,7 +33,16 @@ export function useWorkspace() {
     catch (e) { setError(String(e)); }
   }, []);
 
+  const navigateDirectory = useCallback(async (folder: string) => {
+    try {
+      setEntries(await nativeWorkspace.list(folder));
+      setCurrentDirectory(folder);
+      setError(null);
+    } catch (e) { setError(String(e)); }
+  }, []);
+
   const openFile = useCallback(async (path: string) => {
+    if (files[path]) { setActivePath(path); return; }
     try {
       const content = await nativeWorkspace.read(path);
       const name = path.split(/[\\/]/).pop() ?? path;
@@ -41,7 +52,7 @@ export function useWorkspace() {
       setActivePath(path);
       setError(null);
     } catch (e) { setError(String(e)); }
-  }, []);
+  }, [files]);
 
   const updateCurrentFile = useCallback((content: string) => {
     setFiles(prev => ({ ...prev, [activePath]: { ...prev[activePath], content, dirty: true } }));
@@ -57,12 +68,12 @@ export function useWorkspace() {
     } catch (e) { setError(String(e)); }
   }, [activePath, files, root]);
 
-  const createNewFile = useCallback(async (name: string, directory = root) => {
+  const createNewFile = useCallback(async (name: string, directory = currentDirectory ?? root) => {
     if (!directory || !name.trim()) return;
     const path = directory.replace(/[\\/]$/, "") + "/" + name.trim();
     try { await nativeWorkspace.createFile(path); await refresh(directory); await openFile(path); }
     catch (e) { setError(String(e)); }
-  }, [openFile, refresh, root]);
+  }, [currentDirectory, openFile, refresh, root]);
 
   const closeTab = useCallback((path: string) => {
     setOpenPaths(prev => {
@@ -73,5 +84,5 @@ export function useWorkspace() {
   }, [activePath]);
 
   const fileNames = useMemo(() => root ? entries.filter(e => !e.is_dir).map(e => e.path) : Object.keys(files), [entries, files, root]);
-  return { files, entries, root, error, fileNames, activePath, activeFile: activePath, openPaths, current, setActiveFile: openFile, openFile, openFolder, updateCurrentFile, saveFile, createNewFile, closeTab, refresh, setError };
+  return { files, entries, root, currentDirectory, error, fileNames, activePath, activeFile: activePath, openPaths, current, setActiveFile: openFile, openFile, openFolder, navigateDirectory, updateCurrentFile, saveFile, createNewFile, closeTab, refresh, setError };
 }
