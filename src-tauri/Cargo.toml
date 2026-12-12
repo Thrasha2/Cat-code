@@ -1,6 +1,6 @@
 [package]
 name = "catcode"
-version = "0.2.0"
+version = "0.1.0"
 description = "A lightweight, cat-themed code editor"
 authors = ["CatCode contributors"]
 edition = "2021"
