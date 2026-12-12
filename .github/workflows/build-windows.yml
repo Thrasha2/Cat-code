@@ -18,6 +18,10 @@ jobs:
         with:
           workspaces: src-tauri
       - run: npm install
+      - name: Generate Windows icon
+        run: |
+          npm install --no-save --package-lock=false sharp png-to-ico
+          node scripts/generate-windows-icon.mjs
       - run: npm run build
       - run: npm run tauri build
       - uses: actions/upload-artifact@v4
