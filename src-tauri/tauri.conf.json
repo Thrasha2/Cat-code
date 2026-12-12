@@ -28,6 +28,6 @@
     "category": "DeveloperTool",
     "shortDescription": "A lightweight, cat-themed code editor",
     "longDescription": "CatCode is a modular desktop code editor with a dark Kitty-inspired palette.",
-    "icon": []
+    "icon": ["icons/icon.ico"]
   }
 }
