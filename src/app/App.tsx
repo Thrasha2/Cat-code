@@ -6,7 +6,6 @@ import { EditorPanel } from "../features/editor/EditorPanel";
 import { Explorer } from "../features/explorer/Explorer";
 import { PreviewPanel } from "../features/preview/PreviewPanel";
 import { TerminalPanel } from "../features/terminal/TerminalPanel";
-import { nativeWorkspace } from "./services/nativeWorkspace";
 
 export default function App() {
   const workspace = useWorkspace();
@@ -63,7 +62,7 @@ export default function App() {
       </section>
       {previewVisible && <PreviewPanel files={previewFiles}/>}
     </div>
-    {workspace.error && <div className="error-strip" role="alert">{workspace.error}<button onClick={() => workspace.setError(null)}>Dismiss</button></div>}
+    {workspace.error && <div className="error-strip" role="alert">{workspace.error}<button onClick={() => workspace.setError("")}>Dismiss</button></div>}
     <footer className="statusbar"><span><span className="status-dot"/>{workspace.root ? workspace.root : "Starter workspace"}</span><span>{active?.language.toUpperCase() ?? "NO FILE"} · {fontSize}px</span><span><button onClick={() => setPreviewVisible(v=>!v)}><PanelRight size={12}/> {previewVisible?"Hide preview":"Show preview"}</button></span></footer>
     {settingsVisible && <div className="modal-backdrop" onClick={() => setSettingsVisible(false)}><section className="settings-modal" onClick={e => e.stopPropagation()}><div className="panel-heading">SETTINGS <button className="mini-action" onClick={() => setSettingsVisible(false)}><X size={14}/></button></div><label>Editor font size <strong>{fontSize}px</strong><input type="range" min="11" max="22" value={fontSize} onChange={e=>setFontSize(Number(e.target.value))}/></label><p>Theme: Base2Tone Superb Dark Kitty</p><p className="muted">More editor settings will be added as separate modules.</p></section></div>}
   </main>;
