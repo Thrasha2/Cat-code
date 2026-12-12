@@ -35,7 +35,7 @@ export default function App() {
   async function saveAll() { for (const path of workspace.openPaths) await workspace.saveFile(path); }
   async function navigateUp() {
     if (!workspace.currentDirectory || workspace.currentDirectory === workspace.root) return;
-    const parent = workspace.currentDirectory.replace(/[\\/]+$/, "").replace(/[\\/][^\\/]*$/, "") || workspace.root;
+    const parent = workspace.currentDirectory.replace(/[\\/]+$/, "").replace(/[\\/][^\\/]*$/, "") || workspace.root || workspace.currentDirectory;
     await workspace.navigateDirectory(parent);
   }
 
