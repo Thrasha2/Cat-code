@@ -33,6 +33,11 @@ jobs:
       - name: Install frontend dependencies
         run: npm install
 
+      - name: Generate Windows icon
+        run: |
+          npm install --no-save --package-lock=false sharp png-to-ico
+          node scripts/generate-windows-icon.mjs
+
       - name: Build frontend
         run: npm run build
 
